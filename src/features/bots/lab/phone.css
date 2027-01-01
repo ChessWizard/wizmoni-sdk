@@ -1,0 +1,749 @@
+body[data-clear] {
+  background: none;
+}
+
+.lab-view.is-phone {
+  --wa-bg: #efeae2;
+  --wa-dot: rgb(17 27 33 / 0.045);
+  --wa-bar: #f0f2f5;
+  --wa-text: #111b21;
+  --wa-faint: #55656e;
+  --wa-in: #ffffff;
+  --wa-out: #d9fdd3;
+  --wa-out-faint: #4c6353;
+  --wa-line: rgb(17 27 33 / 0.1);
+  --wa-soft: rgb(17 27 33 / 0.055);
+  --wa-act: #0a7c5c;
+  --wa-note: #ffffff;
+  --wa-field: #ffffff;
+  --wa-brand: #008069;
+  --wa-brand-text: #ffffff;
+  --wa-link: #02679a;
+  display: grid;
+  max-width: none;
+  height: calc(100vh - var(--above, 0px));
+  place-items: center;
+  padding: 18px;
+  color-scheme: light;
+}
+
+.lab-view.is-phone[data-chat='dark'] {
+  color-scheme: dark;
+  --wa-bg: #0b141a;
+  --wa-dot: rgb(255 255 255 / 0.035);
+  --wa-bar: #1f2c34;
+  --wa-text: #e9edef;
+  --wa-faint: #9fb0b9;
+  --wa-in: #202c33;
+  --wa-out: #005c4b;
+  --wa-out-faint: #b9d6cf;
+  --wa-line: rgb(255 255 255 / 0.09);
+  --wa-soft: rgb(255 255 255 / 0.07);
+  --wa-act: #3ad07a;
+  --wa-note: #182229;
+  --wa-field: #2a3942;
+  --wa-brand: #00a884;
+  --wa-brand-text: #04211b;
+  --wa-link: #6cc5ee;
+}
+
+.lab-view.is-phone small {
+  color: var(--wa-faint);
+}
+
+.wa-phone {
+  position: relative;
+  display: flex;
+  width: min(100%, 460px);
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--wa-bg);
+  color: var(--wa-text);
+  font: 13.5px/1.42 var(--letters, system-ui, sans-serif);
+}
+
+.wa-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--wa-line);
+  background: var(--wa-bar);
+}
+
+.wa-avatar {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--wa-brand);
+  color: var(--wa-brand-text);
+}
+
+.wa-who {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.wa-who > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wa-who > b {
+  font-size: 13.5px;
+}
+
+.lab-view .wa-who > small {
+  font-size: 11px;
+}
+
+.wa-chat {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 7px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 12px;
+  background: radial-gradient(circle at 2px 2px, var(--wa-dot) 1.4px, transparent 1.7px) 0 0 / 18px 18px var(--wa-bg);
+  scrollbar-color: var(--wa-line) transparent;
+  scrollbar-width: thin;
+}
+
+:is(.wa-out, .wa-in) {
+  display: flex;
+  max-width: min(86%, 340px);
+  min-width: 0;
+  flex: none;
+  flex-direction: column;
+}
+
+.wa-out {
+  min-width: min(190px, 86%);
+  align-self: flex-start;
+}
+
+.wa-in {
+  align-self: flex-end;
+}
+
+.wa-bubble {
+  min-width: 0;
+  padding: 6px 9px 7px;
+  border-radius: 10px;
+  background: var(--wa-in);
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.12);
+}
+
+.wa-bubble::after {
+  content: '';
+  display: block;
+  clear: both;
+}
+
+.wa-in > .wa-bubble {
+  border-top-right-radius: 3px;
+  background: var(--wa-out);
+}
+
+.wa-out > .wa-bubble {
+  border-top-left-radius: 3px;
+}
+
+.wa-bubble p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.wa-bubble a {
+  color: var(--wa-link);
+}
+
+.wa-bubble code {
+  padding: 0 3px;
+  border-radius: 4px;
+  background: var(--wa-soft);
+  font-size: 12px;
+}
+
+.wa-bubble time {
+  float: right;
+  margin: 5px 0 -3px 12px;
+  color: var(--wa-faint);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wa-in .wa-bubble time {
+  color: var(--wa-out-faint);
+}
+
+.wa-tag {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  align-self: flex-start;
+  gap: 4px;
+  margin-bottom: 3px;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: var(--wa-note);
+  color: var(--wa-faint);
+  font: 10px/1.5 ui-monospace, Menlo, monospace;
+  overflow-wrap: anywhere;
+}
+
+.wa-title {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.wa-media {
+  display: block;
+  width: 100%;
+  margin-bottom: 6px;
+  aspect-ratio: 1.91;
+  border-radius: 7px;
+  background: var(--wa-soft);
+  object-fit: cover;
+}
+
+.wa-media.is-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px;
+  color: var(--wa-faint);
+}
+
+.wa-media.is-audio {
+  min-height: 44px;
+  flex-direction: row;
+  justify-content: flex-start;
+  aspect-ratio: auto;
+}
+
+.wa-media > small,
+.wa-doc > span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lab-view .wa-media > small {
+  font-size: 10.5px;
+}
+
+.wa-doc {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  padding: 10px;
+  border-radius: 7px;
+  background: var(--wa-soft);
+  font-size: 12.5px;
+}
+
+.wa-doc > svg {
+  flex: none;
+  color: var(--wa-act);
+}
+
+.lab-view .wa-footer {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.wa-presses {
+  overflow: hidden;
+  border-radius: 0 0 10px 10px;
+  background: var(--wa-in);
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.12);
+}
+
+.wa-out > .wa-bubble:has(+ .wa-presses) {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  box-shadow: none;
+}
+
+.lab-view .wa-press {
+  display: flex;
+  width: 100%;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 0;
+  border-top: 1px solid var(--wa-line);
+  background: none;
+  color: var(--wa-act);
+  font: 600 13.5px/1.25 var(--letters, system-ui, sans-serif);
+  overflow-wrap: anywhere;
+  text-align: center;
+  text-decoration: none;
+}
+
+.wa-press > svg {
+  flex: none;
+}
+
+:is(.wa-press, .wa-row):hover {
+  background: var(--wa-soft);
+}
+
+.lab-view :is(.wa-press, .wa-row):focus-visible {
+  border-radius: 8px;
+  outline: 2px solid var(--wa-act);
+  outline-offset: -3px;
+}
+
+.wa-rows {
+  border-top: 1px solid var(--wa-line);
+}
+
+.wa-rows h6 {
+  margin: 0;
+  padding: 9px 12px 2px;
+  color: var(--wa-act);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.lab-view .wa-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 0;
+  background: none;
+  color: var(--wa-text);
+  text-align: start;
+}
+
+.wa-row + .wa-row {
+  border-top: 1px solid var(--wa-line);
+}
+
+.wa-row > span {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.wa-row b {
+  font-size: 13px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.lab-view .wa-row small {
+  font-size: 11.5px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.wa-row > i {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  border: 1.5px solid var(--wa-faint);
+  border-radius: 50%;
+}
+
+.wa-note {
+  display: inline-flex;
+  max-width: 94%;
+  flex: none;
+  align-items: flex-start;
+  align-self: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--wa-note);
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.08);
+  color: var(--wa-faint);
+  font-size: 11.5px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.wa-note > svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.wa-nothing {
+  display: flex;
+  max-width: 240px;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: auto;
+  padding: 16px;
+  color: var(--wa-faint);
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.wa-out:has(> .wa-typing) {
+  min-width: 0;
+}
+
+.wa-typing {
+  display: inline-flex;
+  width: max-content;
+  gap: 4px;
+  padding: 11px 12px;
+}
+
+.wa-typing > i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--wa-faint);
+  animation: wa-typing 1.2s infinite;
+}
+
+.wa-typing > i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.wa-typing > i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes wa-typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    transform: none;
+  }
+
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+.lab-view .wa-by {
+  align-self: flex-start;
+  margin-bottom: -4px;
+  padding: 0 4px;
+  font-size: 11px;
+}
+
+.lab-view .wa-mark {
+  display: inline-flex;
+  max-width: min(86%, 340px);
+  flex: none;
+  align-items: flex-start;
+  align-self: flex-start;
+  gap: 5px;
+  margin-top: -3px;
+  padding: 0 4px;
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.wa-mark > svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.wa-mark.is-read > svg {
+  color: var(--wa-link);
+}
+
+.lab-view .wa-mark.is-failed {
+  color: var(--bad);
+}
+
+.is-new {
+  animation: wa-new 0.22s ease-out both;
+}
+
+@keyframes wa-new {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+.wa-compose {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--wa-bar);
+}
+
+.wa-compose > input {
+  min-width: 0;
+  height: 38px;
+  flex: 1 1 auto;
+  padding: 0 14px;
+  border: 1px solid var(--wa-line);
+  border-radius: 19px;
+  background: var(--wa-field);
+  color: var(--wa-text);
+  font: inherit;
+}
+
+.wa-compose > input::placeholder {
+  color: var(--wa-faint);
+  opacity: 1;
+}
+
+.lab-view .wa-compose > input:focus {
+  outline: 2px solid var(--wa-brand);
+  outline-offset: -1px;
+}
+
+.lab-view .wa-compose > button {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--wa-brand);
+  color: var(--wa-brand-text);
+}
+
+.wa-compose > input:placeholder-shown + button {
+  opacity: 0.5;
+}
+
+.lab-view .wa-compose > button:focus-visible {
+  outline: 2px solid var(--wa-text);
+  outline-offset: 2px;
+}
+
+.ph {
+  position: relative;
+  display: flex;
+  flex: none;
+  padding: var(--ph-rim);
+  border-radius: 54px;
+  background: #16181d;
+  box-shadow: 0 0 0 1.5px #3a3f48, 0 18px 40px -18px rgb(0 0 0 / 0.55);
+}
+
+.ph.is-android {
+  border-radius: 38px;
+}
+
+.ph.has-button {
+  padding: 46px var(--ph-rim) 58px;
+  border-radius: 46px;
+}
+
+.ph.has-button::before,
+.ph.has-button::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+}
+
+.ph.has-button::before {
+  top: 22px;
+  width: 54px;
+  height: 5px;
+  border-radius: 3px;
+  background: #3a3f48;
+}
+
+.ph.has-button::after {
+  bottom: 10px;
+  width: 38px;
+  height: 38px;
+  border: 2px solid #3a3f48;
+  border-radius: 50%;
+}
+
+.ph > .wa-phone {
+  width: auto;
+  height: auto;
+  min-width: 0;
+  flex: 1 1 auto;
+  border: 0;
+  border-radius: 43px;
+}
+
+.ph.is-android > .wa-phone {
+  border-radius: 29px;
+}
+
+.ph.has-button > .wa-phone {
+  border-radius: 3px;
+}
+
+.ph-status {
+  position: relative;
+  display: flex;
+  height: 44px;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 26px 0 32px;
+  background: var(--wa-bar);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ph-status > b {
+  font-weight: 600;
+}
+
+.ph-status > i {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 108px;
+  height: 30px;
+  border-radius: 16px;
+  background: #050608;
+  translate: -50%;
+}
+
+.ph-status.is-punch {
+  height: 36px;
+  padding: 0 18px 0 22px;
+  font-size: 13px;
+}
+
+.ph-status.is-punch > i {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+
+.ph-status.is-none {
+  height: 24px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+.ph-signs {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ph-status.is-none .ph-signs {
+  zoom: 0.82;
+}
+
+.ph-back {
+  display: inline-flex;
+  flex: none;
+  margin: 0 -4px 0 -6px;
+  color: var(--wa-act);
+}
+
+.ph-calls {
+  display: inline-flex;
+  flex: none;
+  gap: 18px;
+  margin-inline-start: auto;
+  padding-inline-start: 8px;
+  color: var(--wa-act);
+}
+
+.ph-screen .wa-who {
+  flex: 1 1 auto;
+}
+
+.ph-screen .wa-who > b {
+  font-size: 15px;
+}
+
+.lab-view .ph-screen .wa-who > small {
+  font-size: 12px;
+}
+
+.ph-screen .wa-bubble {
+  font-size: 14.5px;
+}
+
+.ph-screen.is-android .wa-head {
+  padding: 8px 12px;
+}
+
+.ph-screen.is-android .wa-compose > input {
+  border-color: transparent;
+}
+
+.ph-home {
+  position: relative;
+  height: 22px;
+  flex: none;
+  background: var(--wa-bar);
+}
+
+.ph-home::after {
+  content: '';
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  width: 132px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--wa-text);
+  opacity: 0.75;
+  translate: -50%;
+}
+
+.is-android > .ph-home {
+  height: 18px;
+}
+
+.is-android > .ph-home::after {
+  bottom: 7px;
+  width: 96px;
+  height: 4px;
+  opacity: 0.5;
+}
+
+.ph.has-button .ph-home {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-new,
+  .wa-typing > i {
+    animation: none;
+  }
+}

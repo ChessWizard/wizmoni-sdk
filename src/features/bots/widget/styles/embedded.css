@@ -1,0 +1,11 @@
+:host {
+  display: block;
+  container: chat / inline-size;
+  height: min(var(--wz-height, 640px), 92vh);
+}
+
+.panel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}

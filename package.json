@@ -1,0 +1,182 @@
+{
+  "name": "@wizmoni/sdk",
+  "version": "0.1.0-beta.1",
+  "description": "Set it up in wizmoni, ship it in your own product: the SDK of the open source, self-hosted control room, section by section. First section: AI bots, with a chat widget, React and a typed client for WhatsApp, Slack and Google Meet.",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/ChessWizard/wizmoni-sdk#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ChessWizard/wizmoni-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ChessWizard/wizmoni-sdk/issues"
+  },
+  "keywords": [
+    "wizmoni",
+    "sdk",
+    "typescript-sdk",
+    "api-client",
+    "self-hosted",
+    "open-source",
+    "ai",
+    "claude",
+    "ai-assistant",
+    "ai-chatbot",
+    "chatbot",
+    "chat-widget",
+    "live-chat",
+    "customer-support",
+    "helpdesk",
+    "whatsapp",
+    "whatsapp-bot",
+    "slack",
+    "slack-bot",
+    "google-meet",
+    "react",
+    "react-chat",
+    "nextjs",
+    "vue",
+    "svelte",
+    "angular",
+    "web-component",
+    "streaming",
+    "typescript"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "./dist/element.js",
+    "./dist/element.cjs",
+    "./dist/cdn/*.js"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/cdn/chat.js",
+  "jsdelivr": "./dist/cdn/chat.js",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./chat": {
+      "import": {
+        "types": "./dist/chat.d.ts",
+        "default": "./dist/chat.js"
+      },
+      "require": {
+        "types": "./dist/chat.d.cts",
+        "default": "./dist/chat.cjs"
+      }
+    },
+    "./element": {
+      "import": {
+        "types": "./dist/element.d.ts",
+        "default": "./dist/element.js"
+      },
+      "require": {
+        "types": "./dist/element.d.cts",
+        "default": "./dist/element.cjs"
+      }
+    },
+    "./react": {
+      "import": {
+        "types": "./dist/react.d.ts",
+        "default": "./dist/react.js"
+      },
+      "require": {
+        "types": "./dist/react.d.cts",
+        "default": "./dist/react.cjs"
+      }
+    },
+    "./demo": {
+      "import": {
+        "types": "./dist/demo.d.ts",
+        "default": "./dist/demo.js"
+      },
+      "require": {
+        "types": "./dist/demo.d.cts",
+        "default": "./dist/demo.cjs"
+      }
+    },
+    "./cdn/chat.js": "./dist/cdn/chat.js",
+    "./cdn/lab.js": "./dist/cdn/lab.js",
+    "./manifest.json": "./dist/manifest.json",
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "chat": [
+        "./dist/chat.d.ts"
+      ],
+      "element": [
+        "./dist/element.d.ts"
+      ],
+      "react": [
+        "./dist/react.d.ts"
+      ],
+      "demo": [
+        "./dist/demo.d.ts"
+      ]
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/parts",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "acme": "npm run build && node --env-file-if-exists=examples/acme/.env examples/acme/server.ts",
+    "build": "tsup && node scripts/manifest.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "package:check": "node scripts/package-check.mjs",
+    "size": "node scripts/size.mjs",
+    "check": "npm run typecheck && npm run lint && npm test && npm run build && npm run package:check && npm run size",
+    "api:types": "node scripts/api-types.mjs",
+    "api:pull": "node scripts/api-types.mjs --from",
+    "docs:nav": "node scripts/docs-nav.mjs",
+    "docs:pictures": "node scripts/pictures.mjs",
+    "site": "node scripts/site.mjs",
+    "prepublishOnly": "npm run check"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "9.21.0",
+    "@types/node": "22.13.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.27.7",
+    "eslint": "9.21.0",
+    "gifenc": "1.0.3",
+    "jsdom": "27.4.0",
+    "playwright-core": "1.65.2",
+    "pngjs": "7.0.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tsup": "8.5.1",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.72.1",
+    "vitest": "5.1.0"
+  }
+}

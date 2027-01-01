@@ -1,0 +1,59 @@
+name: Bug report
+description: Something in the SDK does not work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time. Please remove keys, hostnames and personal data from anything you paste.
+  - type: input
+    id: version
+    attributes:
+      label: Version of the SDK
+      description: From package.json, the address of the script or `Wizmoni.VERSION`.
+      placeholder: 0.1.0-beta.1
+    validations:
+      required: true
+  - type: input
+    id: server
+    attributes:
+      label: Version of wizmoni
+      description: Open the address of your API with /health behind it.
+      placeholder: 0.1.0-beta.20
+  - type: dropdown
+    id: part
+    attributes:
+      label: What do you use?
+      options:
+        - The client for a server
+        - Bots, the chat with the script tag
+        - Bots, the chat from npm
+        - Bots, the React component or useChat()
+        - The demo server
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The smallest code that shows it. With `createDemo()` it can be run without your wizmoni.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Messages
+      description: What the console of the browser or the log of your program says. An error of the API has a `requestId`.
+      render: text
+  - type: input
+    id: where
+    attributes:
+      label: Browser or runtime
+      placeholder: Safari 18 on iPhone, Node.js 22

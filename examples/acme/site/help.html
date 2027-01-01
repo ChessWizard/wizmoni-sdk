@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="{{language}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Acme</title>
+    <link rel="icon" href="/logo.svg" />
+    <link rel="stylesheet" href="/acme.css" />
+    <script async src="/chat.js"></script>
+  </head>
+  <body data-user="{{user}}">
+    <header>
+      <a class="logo" href="/"><img src="/logo.svg" alt="" width="30" height="30" />Acme</a>
+      <nav><a href="/">{{nav.lamps}}</a><a href="/help" aria-current="page">{{nav.help}}</a><a href="/office">{{nav.office}}</a></nav>
+      <form class="when-out" method="post" action="/sign-in"><button>{{signIn}}</button></form>
+      <form class="when-in" method="post" action="/sign-out"><span>{{hello}}</span><button>{{signOut}}</button></form>
+    </header>
+
+    <main class="help">
+      <section>
+        <h1>{{help.title}}</h1>
+        <p class="lead">{{help.lead}}</p>
+        <h2>{{help.returns}}</h2>
+        <p>{{help.returnsText}}</p>
+        <button type="button" data-wizmoni-ask="{{help.returnsAsk}}">{{help.returnsAsk}}</button>
+        <h2>{{help.delivery}}</h2>
+        <p>{{help.deliveryText}}</p>
+        <button type="button" data-wizmoni-ask="{{help.deliveryAsk}}">{{help.deliveryAsk}}</button>
+      </section>
+      <wizmoni-chat
+        layout="inline"
+        api-url="{{chat.apiUrl}}"
+        bot="{{chat.bot}}"
+        publishable-key="{{chat.publishableKey}}"
+        session-url="/api/wizmoni-session"
+      ></wizmoni-chat>
+    </main>
+  </body>
+</html>

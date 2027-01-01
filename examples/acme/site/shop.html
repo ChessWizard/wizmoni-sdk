@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="{{language}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Acme</title>
+    <link rel="icon" href="/logo.svg" />
+    <link rel="stylesheet" href="/acme.css" />
+  </head>
+  <body data-user="{{user}}">
+    <header>
+      <a class="logo" href="/"><img src="/logo.svg" alt="" width="30" height="30" />Acme</a>
+      <nav><a href="/" aria-current="page">{{nav.lamps}}</a><a href="/help">{{nav.help}}</a><a href="/office">{{nav.office}}</a></nav>
+      <form class="when-out" method="post" action="/sign-in"><button>{{signIn}}</button></form>
+      <form class="when-in" method="post" action="/sign-out"><span>{{hello}}</span><button>{{signOut}}</button></form>
+    </header>
+
+    <main>
+      <section class="order when-in">
+        <img src="/dune.svg" alt="" width="74" height="60" />
+        <p><strong>{{order.title}}</strong><br />{{order.text}}</p>
+        <button type="button" data-wizmoni-ask="{{order.question}}">{{order.ask}}</button>
+      </section>
+
+      <section class="hero">
+        <div>
+          <h1>{{shop.title}}</h1>
+          <p>{{shop.lead}}</p>
+          <button type="button" class="main" data-wizmoni-open>{{shop.write}}</button>
+          <button type="button" data-wizmoni-ask="{{shop.fits}}">{{shop.fits}}</button>
+        </div>
+        <img src="/dune.svg" alt="" />
+      </section>
+
+      <section class="lamps">
+        <article>
+          <img src="/dune.svg" alt="" />
+          <h2>{{lamps.0.name}} <span>{{lamps.0.price}}</span></h2>
+          <p>{{lamps.0.about}}</p>
+          <button type="button" data-wizmoni-ask="{{lamps.0.question}}">{{shop.about}}</button>
+        </article>
+        <article>
+          <img src="/halo.svg" alt="" />
+          <h2>{{lamps.1.name}} <span>{{lamps.1.price}}</span></h2>
+          <p>{{lamps.1.about}}</p>
+          <button type="button" data-wizmoni-ask="{{lamps.1.question}}">{{shop.about}}</button>
+        </article>
+        <article>
+          <img src="/pebble.svg" alt="" />
+          <h2>{{lamps.2.name}} <span>{{lamps.2.price}}</span></h2>
+          <p>{{lamps.2.about}}</p>
+          <button type="button" data-wizmoni-ask="{{lamps.2.question}}">{{shop.about}}</button>
+        </article>
+      </section>
+    </main>
+
+    <script
+      async
+      src="/chat.js"
+      data-api-url="{{chat.apiUrl}}"
+      data-bot="{{chat.bot}}"
+      data-publishable-key="{{chat.publishableKey}}"
+      data-session-url="/api/wizmoni-session"
+    ></script>
+  </body>
+</html>

@@ -1,0 +1,803 @@
+.root:not([data-open]) .panel,
+.root:not([data-open]) .panel * {
+  animation-play-state: paused;
+}
+
+.paint i {
+  position: absolute;
+  display: block;
+}
+
+.root[data-preset='aurora'] .paint i {
+  width: 86%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(37 99 235 / 0.85), transparent);
+  inset: -46% auto auto -24%;
+  animation: drift 11s ease-in-out infinite alternate;
+}
+
+.root[data-preset='aurora'] .paint i:nth-child(2) {
+  background: radial-gradient(closest-side, rgb(192 38 211 / 0.75), transparent);
+  inset: 6% -30% auto auto;
+  animation-duration: 14s;
+  animation-direction: alternate-reverse;
+}
+
+.root[data-preset='aurora'] .paint i:nth-child(3) {
+  width: 60%;
+  background: radial-gradient(closest-side, rgb(8 145 178 / 0.8), transparent);
+  inset: 48% auto auto 8%;
+  animation-duration: 17s;
+}
+
+.root[data-own][data-preset='aurora'] .paint i {
+  background: radial-gradient(closest-side, oklch(from var(--accent) l c calc(h - 46) / 0.85), transparent);
+}
+
+.root[data-own][data-preset='aurora'] .paint i:nth-child(2) {
+  background: radial-gradient(closest-side, oklch(from var(--accent) l c calc(h + 42) / 0.8), transparent);
+}
+
+.root[data-own][data-preset='aurora'] .paint i:nth-child(3) {
+  background: radial-gradient(closest-side, oklch(from var(--accent) calc(l + 0.08) c calc(h + 18) / 0.8), transparent);
+}
+
+.root[data-preset='aurora'] .panel[data-fresh] .paint {
+  mask: linear-gradient(#000 calc(100% - 62px), transparent);
+}
+
+.root[data-preset='aurora']:not([data-layout='bar']) .launcher::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at 26% 18%, rgb(255 255 255 / 0.42), transparent 42%);
+  pointer-events: none;
+}
+
+.root[data-preset='classic'] .paint i {
+  width: 340px;
+  aspect-ratio: 1;
+  border: 34px solid rgb(255 255 255 / 0.07);
+  border-radius: 50%;
+  inset: -150px -120px auto auto;
+}
+
+.root[data-preset='classic'] .paint i:nth-child(2) {
+  width: 200px;
+  inset: -80px -50px auto auto;
+}
+
+.root[data-preset='classic'] .paint i:nth-child(3) {
+  display: none;
+}
+
+.root[data-preset='minimal'] :is(.header-face, .hero-face) {
+  --face: var(--launcher);
+  --face-eye: var(--launcher-text);
+  --halo: var(--text);
+  filter: none;
+}
+
+.root[data-preset='minimal'] .panel:not([data-fresh]) .paint {
+  border-bottom: 1px solid var(--border);
+}
+
+.root[data-preset='minimal'] .hello {
+  font-size: 1.9em;
+  letter-spacing: -0.03em;
+}
+
+.root[data-preset='minimal'] .hero[data-long] .hello {
+  font-size: 1.2em;
+}
+
+.root[data-preset='minimal'] .starters {
+  gap: 0;
+  padding-inline: 8px;
+}
+
+.root[data-preset='minimal'] .starters button {
+  padding: 14px 2px;
+  border-width: 0 0 1px;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.root[data-preset='minimal'][data-layout='page'] .starters button {
+  padding: 9px 16px;
+  border-width: 1px;
+  border-radius: 99px;
+}
+
+.root[data-preset='minimal'][data-layout='page'] .starters {
+  gap: 8px;
+}
+
+.root[data-preset='minimal'] .starters button:hover {
+  border-color: var(--text);
+  transform: none;
+}
+
+.root[data-preset='minimal'] .row[data-role='assistant'] .bubble,
+.root[data-preset='paper'] .row[data-role='assistant'] .bubble {
+  padding-inline: 0;
+  background: none;
+}
+
+.root[data-preset='minimal'] .menu,
+.root[data-preset='minimal'] .teaser {
+  border-radius: 12px;
+}
+
+.root[data-preset='midnight'] .panel::after {
+  background:
+    radial-gradient(1px 1px at 12% 18%, rgb(255 255 255 / 0.9), transparent),
+    radial-gradient(1.4px 1.4px at 34% 9%, rgb(255 255 255 / 0.75), transparent),
+    radial-gradient(1px 1px at 58% 22%, rgb(255 255 255 / 0.8), transparent),
+    radial-gradient(1.6px 1.6px at 81% 12%, rgb(190 206 255 / 0.95), transparent),
+    radial-gradient(1px 1px at 92% 34%, rgb(255 255 255 / 0.6), transparent),
+    radial-gradient(1px 1px at 22% 46%, rgb(255 255 255 / 0.45), transparent),
+    radial-gradient(1.3px 1.3px at 71% 52%, rgb(255 255 255 / 0.45), transparent),
+    radial-gradient(1px 1px at 46% 68%, rgb(255 255 255 / 0.35), transparent),
+    radial-gradient(1px 1px at 88% 78%, rgb(255 255 255 / 0.35), transparent),
+    radial-gradient(90% 46% at 80% -6%, rgb(92 118 255 / 0.4), transparent),
+    radial-gradient(70% 40% at 0% 20%, rgb(150 92 255 / 0.2), transparent),
+    var(--pattern);
+}
+
+.root[data-preset='midnight'] .panel[data-fresh] .paint {
+  background: none;
+}
+
+.root[data-preset='midnight'] .paint i:nth-child(1) {
+  top: 34px;
+  right: -90px;
+  width: 92px;
+  height: 1.5px;
+  border-radius: 9px;
+  background: linear-gradient(90deg, #fff, transparent);
+  rotate: -32deg;
+  animation: fall 9s ease-in 2s infinite backwards;
+}
+
+.root[data-preset='midnight'] .panel:not([data-fresh]) .paint i {
+  display: none;
+}
+
+.root[data-preset='midnight'] :is(.header-face, .hero-face, .guide) {
+  --face: radial-gradient(circle at 32% 26%, #f4f6ff, #b9c6ff 58%, #7f92e6);
+  --face-eye: #1a2350;
+  --halo: #a9bcff;
+}
+
+.root[data-preset='midnight'] .hero-face .face,
+.root[data-preset='midnight']:not([data-launcher='pill']) .mark .face {
+  box-shadow: 0 0 26px 2px rgb(120 146 255 / 0.5);
+}
+
+.root[data-preset='midnight'] .starters button,
+.root[data-preset='midnight'] .composer {
+  background: color-mix(in srgb, var(--raised) 78%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.root[data-preset='midnight'] .starters button:hover {
+  box-shadow: 0 0 22px -4px rgb(120 146 255 / 0.55);
+}
+
+.root[data-preset='midnight']:not([data-layout='bar']) .launcher {
+  animation:
+    arrive calc(var(--slow) * 1.5) var(--spring) backwards,
+    glow 4s ease-in-out infinite alternate;
+}
+
+.root[data-preset='paper'] .panel::after {
+  background:
+    linear-gradient(90deg, transparent 33px, color-mix(in srgb, #c2410c 26%, transparent) 33px 34px, transparent 34px),
+    repeating-linear-gradient(transparent 0 27px, color-mix(in srgb, var(--border) 62%, transparent) 27px 28px),
+    var(--pattern);
+}
+
+.root[data-preset='paper'] .panel[data-fresh] .paint {
+  background: none;
+}
+
+.root[data-preset='paper'] .panel:not([data-fresh]) .paint {
+  border-bottom: 3px double var(--border);
+}
+
+.root[data-preset='paper'] :is(.header-face, .hero-face, .guide) .face {
+  outline: 1.5px dashed color-mix(in srgb, var(--accent) 70%, transparent);
+  outline-offset: 3px;
+}
+
+.root[data-preset='paper'] :is(.header-face, .hero-face) {
+  --face: var(--launcher);
+  --face-eye: var(--launcher-text);
+  --halo: var(--accent);
+  filter: none;
+}
+
+.root[data-preset='paper'] .hero {
+  padding-inline-start: 30px;
+}
+
+.root[data-preset='paper'] .panel[data-fresh]:not([data-own-greeting]) .names {
+  padding-inline-start: 24px;
+}
+
+.root[data-preset='paper'] .hero-face .face {
+  rotate: -7deg;
+}
+
+.root[data-preset='paper'] .hello {
+  font-style: italic;
+}
+
+.root[data-preset='paper'] .starters {
+  padding-inline-start: 30px;
+}
+
+.root[data-preset='paper'] .starters button {
+  box-shadow: 0 1px 0 var(--border);
+}
+
+.root[data-preset='paper'] .row[data-role='user'] .bubble {
+  box-shadow: 0 2px 5px -2px rgb(60 36 12 / 0.5);
+  rotate: 0.5deg;
+}
+
+.root[data-preset='glass'] .panel {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    inset 0 0 0 1px rgb(255 255 255 / 0.28),
+    var(--lift);
+}
+
+.root[data-preset='glass'][data-dark] .panel {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    inset 0 0 0 1px rgb(255 255 255 / 0.1),
+    var(--lift);
+}
+
+.root[data-preset='glass'] .panel[data-fresh] .paint {
+  background: none;
+}
+
+.root[data-preset='glass'] .paint {
+  border-bottom: 1px solid var(--border);
+}
+
+.root[data-preset='glass'] .panel[data-fresh] .paint {
+  border: 0;
+}
+
+.root[data-preset='glass'] :is(.header-face, .hero-face, .guide) {
+  --face: radial-gradient(circle at 30% 22%, #fff, rgb(255 255 255 / 0.35) 26%, transparent 46%), linear-gradient(150deg, #bfe4ff, #8fb7ff 55%, #d6b4ff);
+  --face-eye: #0b2540;
+}
+
+.root[data-preset='glass'] .mark .face {
+  background: radial-gradient(circle at 30% 18%, rgb(255 255 255 / 0.95), transparent 34%);
+}
+
+.root[data-preset='glass'] :is(.bubble, .starters button, .composer) {
+  border: 1px solid rgb(255 255 255 / 0.5);
+  backdrop-filter: blur(6px);
+}
+
+.root[data-preset='glass'] .row[data-role='user'] .bubble {
+  border-color: transparent;
+}
+
+.root[data-preset='glass'][data-dark] :is(.bubble, .starters button, .composer) {
+  border-color: rgb(255 255 255 / 0.12);
+}
+
+.root[data-preset='glass'] :is(.teaser, .menu, .history, .gate) {
+  background: var(--background);
+}
+
+.root[data-preset='candy'] .panel::after {
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--accent) 13%, transparent) 2.5px, transparent 3px) 0 0 / 26px 26px,
+    var(--pattern);
+}
+
+.root[data-preset='candy'] .paint {
+  mask:
+    linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 13px) no-repeat,
+    radial-gradient(circle at 50% 0, #000 13px, transparent 13.5px) 0 100% / 26px 14px repeat-x;
+  height: calc(var(--header-height) + 9px);
+}
+
+.root[data-preset='candy'] .paint i {
+  width: 90px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.14);
+  inset: 12px 34px auto auto;
+  animation: float 5s ease-in-out infinite alternate;
+}
+
+.root[data-preset='candy'] .paint i:nth-child(2) {
+  width: 44px;
+  inset: 108px 22px auto auto;
+  animation-duration: 3.7s;
+  animation-direction: alternate-reverse;
+}
+
+.root[data-preset='candy'] .paint i:nth-child(3) {
+  width: 22px;
+  inset: 70px 140px auto auto;
+  animation-duration: 4.3s;
+}
+
+.root[data-preset='candy'] .thread {
+  padding-top: 14px;
+}
+
+.root[data-preset='candy'] .eyes::before,
+.root[data-preset='candy'] .eyes::after {
+  content: '';
+  position: absolute;
+  top: 0.27em;
+  width: 0.13em;
+  height: 0.075em;
+  border-radius: 50%;
+  background: #ff8fc0;
+  opacity: 0.9;
+}
+
+.root[data-preset='candy'] .eyes::before {
+  left: -0.15em;
+}
+
+.root[data-preset='candy'] .eyes::after {
+  right: -0.15em;
+}
+
+.root[data-preset='candy']:is([data-open], [data-launcher='pill']) .mark .eyes::before,
+.root[data-preset='candy']:is([data-open], [data-launcher='pill']) .mark .eyes::after {
+  display: none;
+}
+
+.root[data-preset='candy']:not([data-layout='bar'], [data-launcher='pill']) .launcher,
+.root[data-preset='candy'] .hero-face .face {
+  animation: wobble 7s ease-in-out infinite;
+}
+
+.root[data-preset='candy'] .starters button {
+  border-width: 2px;
+}
+
+.root[data-preset='candy'] .starters button:hover {
+  animation: wiggle 0.4s ease-in-out;
+}
+
+.root[data-preset='candy'] .row[data-last]:is([data-role='user'], [data-role='assistant']) .bubble {
+  position: relative;
+}
+
+.root[data-preset='candy'] .row[data-role='user'][data-last] .bubble::after {
+  content: '';
+  position: absolute;
+  right: -5px;
+  bottom: -3px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--user-bubble);
+}
+
+.root[data-preset='forest'] .panel[data-fresh] .paint {
+  height: calc(var(--hero, 260px) + 38px);
+  clip-path: ellipse(92% 100% at 50% 0);
+}
+
+.root[data-preset='forest'] .paint i {
+  inset: auto -30% -52px -10%;
+  height: 130px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--header) 82%, #fff);
+  rotate: -7deg;
+}
+
+.root[data-preset='forest'] .paint i:nth-child(2) {
+  inset: auto -20% -74px -40%;
+  background: color-mix(in srgb, var(--header) 70%, #fff);
+  rotate: 6deg;
+}
+
+.root[data-preset='forest'] .paint i:nth-child(3) {
+  display: none;
+}
+
+.root[data-preset='forest'] .panel:not([data-fresh]) .paint i {
+  opacity: 0;
+}
+
+.root[data-preset='forest'] .hero {
+  padding-bottom: 34px;
+}
+
+.root[data-preset='forest'] .row[data-role='assistant'] .bubble {
+  border-radius: 4px var(--radius-bubble) var(--radius-bubble);
+}
+
+.root[data-preset='forest'] .row[data-role='user'] .bubble {
+  border-radius: var(--radius-bubble) var(--radius-bubble) 4px;
+}
+
+.root[data-preset='forest'] :is(.hero-face .face, .launcher) {
+  transform-origin: 50% 100%;
+}
+
+.root[data-preset='forest'] .hero-face .face {
+  animation: sway 5s ease-in-out infinite alternate;
+}
+
+.root[data-preset='sunset'] .paint i {
+  width: 250px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 214 153 / 0.34) 32%, rgb(255 190 130 / 0.16) 33% 50%, rgb(255 170 120 / 0.09) 51% 70%, transparent 71%);
+  inset: -20px auto auto -62px;
+  animation: breathe 6s ease-in-out infinite alternate;
+}
+
+.root[data-preset='sunset'] .paint i:nth-child(2) {
+  width: auto;
+  aspect-ratio: auto;
+  height: 40px;
+  border-radius: 0;
+  background: repeating-linear-gradient(rgb(255 255 255 / 0) 0 6px, rgb(255 230 200 / 0.18) 6px 7px);
+  inset: auto 0 0;
+  mask: linear-gradient(90deg, transparent, #000 30% 60%, transparent);
+  animation: none;
+}
+
+.root[data-preset='sunset'] .paint i:nth-child(3) {
+  display: none;
+}
+
+.root[data-preset='sunset'] .panel:not([data-fresh]) .paint i:nth-child(2) {
+  display: none;
+}
+
+.root[data-preset='sunset'] .hero-face .face {
+  --face: linear-gradient(#fff6e0, #ffd08a);
+  --face-eye: #7a2412;
+}
+
+.root[data-preset='terminal'] .panel::after {
+  z-index: 6;
+  background: repeating-linear-gradient(rgb(0 0 0 / 0) 0 2px, rgb(0 0 0 / 0.17) 2px 3px), var(--pattern);
+}
+
+.root[data-preset='terminal'] .paint {
+  border-bottom: 1px solid var(--border);
+}
+
+.root[data-preset='terminal'] .panel[data-fresh] .paint {
+  height: var(--header-height);
+  translate: none;
+}
+
+.root[data-preset='terminal'] .names h2::before {
+  content: '~/';
+  opacity: 0.6;
+}
+
+.root[data-preset='terminal'] :is(.header-face, .hero-face, .guide) {
+  --face: transparent;
+  --face-eye: var(--accent);
+  --halo: var(--accent);
+  filter: none;
+}
+
+.root[data-preset='terminal'] .face:not(.mark *) {
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.root[data-preset='terminal'] .eyes i {
+  width: 0.15em;
+  animation-timing-function: steps(1);
+  box-shadow: 0 0 0.12em color-mix(in srgb, currentColor 70%, transparent);
+}
+
+.root[data-preset='terminal'] .hello {
+  font-size: 1.2em;
+  letter-spacing: 0;
+}
+
+.root[data-preset='terminal'] .hello .markdown::before {
+  content: '$ ';
+  color: var(--accent);
+}
+
+.root[data-preset='terminal'] .hello .markdown > p:first-child {
+  display: inline;
+}
+
+.root[data-preset='terminal'] .starters {
+  counter-reset: starter;
+  gap: 2px;
+}
+
+.root[data-preset='terminal'] .starters button {
+  justify-content: flex-start;
+  padding: 7px 8px;
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+  counter-increment: starter;
+}
+
+.root[data-preset='terminal'] .starters button::before {
+  content: '[' counter(starter) ']';
+  color: var(--accent);
+}
+
+.root[data-preset='terminal'] .starters button:hover {
+  background: var(--accent);
+  color: var(--accent-text);
+  transform: none;
+}
+
+.root[data-preset='terminal'] .starters button:hover::before {
+  color: inherit;
+}
+
+.root[data-preset='terminal'] .starters .icon {
+  display: none;
+}
+
+.root[data-preset='terminal'] .row[data-role] .bubble {
+  padding: 2px 0;
+  background: none;
+  color: var(--text);
+}
+
+.root[data-preset='terminal'] .row[data-role='user'] {
+  align-items: flex-start;
+  padding-inline: 40px 0;
+}
+
+.root[data-preset='terminal'] .row[data-role='user'] .bubble {
+  position: relative;
+  color: var(--accent);
+}
+
+.root[data-preset='terminal'] .row[data-role='user'] .bubble::before {
+  content: '>';
+  position: absolute;
+  inset-inline-start: -22px;
+  font-weight: 700;
+}
+
+.root[data-preset='terminal'] .row[data-state='writing'] .markdown > :last-child::after {
+  border-radius: 0;
+  animation: caret 0.5s steps(1) infinite alternate;
+}
+
+.root[data-preset='terminal'] .doing::after {
+  content: ' ...';
+}
+
+.root[data-preset='terminal'] .writing::before {
+  content: '>';
+  padding: 8px 0 8px 8px;
+  color: var(--accent);
+  font-weight: 700;
+  line-height: 22px;
+}
+
+.root[data-preset='brutal'] .panel {
+  border: var(--border-width) solid var(--border);
+  overflow: visible;
+}
+
+.root[data-preset='brutal'][data-layout='page'] .panel,
+.root[data-preset='brutal'][data-layout='sidebar'] .panel {
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.root[data-preset='brutal'] .paint {
+  border-bottom: var(--border-width) solid var(--border);
+}
+
+.root[data-preset='brutal'] .names h2,
+.root[data-preset='brutal'] .label {
+  text-transform: uppercase;
+}
+
+.root[data-preset='brutal']:not([data-layout='bar']) .launcher,
+.root[data-preset='brutal'] .face:not(.mark *) {
+  border: var(--border-width) solid var(--border);
+}
+
+.root[data-preset='brutal'] .guide .face {
+  border-width: 2px;
+}
+
+.root[data-preset='brutal'] .hero-face {
+  --face: #fff;
+  --face-eye: #000;
+  filter: none;
+}
+
+.root[data-preset='brutal'] .hero-face .face {
+  box-shadow: 5px 5px 0 var(--header-text);
+}
+
+.root[data-preset='brutal'] .hello {
+  font-size: 1.75em;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+}
+
+.root[data-preset='brutal'] .hero[data-long] .hello {
+  font-size: 1.16em;
+  font-weight: 700;
+}
+
+.root[data-preset='brutal'] .bubble {
+  border: 2px solid var(--border);
+  border-radius: 0 !important;
+  font-weight: 500;
+}
+
+.root[data-preset='brutal'] :is(.starters button, .teaser, .menu) {
+  box-shadow: 4px 4px 0 var(--border);
+}
+
+.root[data-preset='brutal'] .starters {
+  gap: 12px;
+  padding-inline-end: 5px;
+}
+
+.root[data-preset='brutal'] .starters button {
+  font-weight: 700;
+}
+
+.root[data-preset='brutal'] .starters button:hover {
+  background: var(--header);
+  color: var(--header-text);
+  box-shadow: 1px 1px 0 var(--border);
+  transform: translate(3px, 3px);
+}
+
+.root[data-preset='brutal'] .starters button:hover .icon {
+  color: inherit;
+}
+
+.root[data-preset='brutal'] .launcher:hover {
+  box-shadow: 1px 1px 0 var(--border);
+  transform: translate(4px, 4px);
+}
+
+.root[data-preset='brutal'] .launcher:active {
+  box-shadow: none;
+  transform: translate(5px, 5px);
+}
+
+.root[data-preset='contrast'] :focus-visible {
+  outline-width: 4px;
+}
+
+.root[data-preset='contrast'] .panel {
+  border: var(--border-width) solid var(--border);
+}
+
+.root[data-preset='contrast'] .bubble {
+  border: 2px solid var(--border);
+}
+
+.root[data-preset='contrast'] .names p {
+  opacity: 1;
+}
+
+.root[data-preset='contrast'] :is(.menu > *, .history button, .starters span, .earlier, .privacy) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.root[data-preset='contrast'] :is(.header-face, .hero-face) {
+  filter: none;
+}
+
+.root[data-preset='contrast'] .paint {
+  border-bottom: var(--border-width) solid var(--border);
+}
+
+@keyframes drift {
+  from {
+    transform: translate(-8%, -4%) scale(0.92);
+  }
+
+  to {
+    transform: translate(26%, 16%) scale(1.16);
+  }
+}
+
+@keyframes float {
+  to {
+    transform: translate(-10px, 16px) scale(1.08);
+  }
+}
+
+@keyframes fall {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+
+  2% {
+    opacity: 1;
+  }
+
+  9%,
+  100% {
+    opacity: 0;
+    transform: translate(-460px, 0);
+  }
+}
+
+@keyframes glow {
+  to {
+    box-shadow:
+      0 0 0 1px #3d4f88,
+      0 8px 44px 0 rgb(96 124 255 / 0.7);
+  }
+}
+
+@keyframes wobble {
+  0%,
+  100% {
+    border-radius: 50%;
+  }
+
+  25% {
+    border-radius: 58% 42% 52% 48% / 46% 56% 44% 54%;
+  }
+
+  50% {
+    border-radius: 44% 56% 46% 54% / 55% 45% 57% 43%;
+  }
+
+  75% {
+    border-radius: 54% 46% 58% 42% / 50% 58% 42% 50%;
+  }
+}
+
+@keyframes wiggle {
+  25% {
+    transform: rotate(-1.1deg) scale(1.01);
+  }
+
+  75% {
+    transform: rotate(1.1deg) scale(1.01);
+  }
+}
+
+@keyframes sway {
+  from {
+    rotate: -5deg;
+  }
+
+  to {
+    rotate: 6deg;
+  }
+}
+
+@keyframes breathe {
+  to {
+    transform: scale(1.12);
+  }
+}

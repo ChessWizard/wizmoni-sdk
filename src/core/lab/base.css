@@ -1,0 +1,29 @@
+:root {
+  --page: #faf7f2;
+  --card: #ffffff;
+  --ink: #26211c;
+  --soft: #6d6357;
+  --line: #e9e1d5;
+  --warm: #e9a15b;
+}
+
+:root[data-page='dark'] {
+  --page: #16130f;
+  --card: #211c17;
+  --ink: #f5ede1;
+  --soft: #b4a797;
+  --line: #372f27;
+  --warm: #f0b06d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 16px/1.55 system-ui, sans-serif;
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="{{language}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Acme · {{office.title}}</title>
+    <link rel="icon" href="/logo.svg" />
+    <link rel="stylesheet" href="/acme.css" />
+    <script src="/chat.js"></script>
+  </head>
+  <body data-words="{{json}}">
+    <header>
+      <a class="logo" href="/"><img src="/logo.svg" alt="" width="30" height="30" />Acme</a>
+      <nav><a href="/">{{nav.lamps}}</a><a href="/help">{{nav.help}}</a><a href="/office" aria-current="page">{{nav.office}}</a></nav>
+    </header>
+
+    <main class="office">
+      <h1>{{office.title}}</h1>
+      <p class="lead">{{office.lead}}</p>
+      <p class="problem" role="alert" hidden></p>
+      <section class="talks">
+        <h2>{{office.conversations}}</h2>
+        <ul id="talks"></ul>
+        <p class="soft" id="none">{{office.none}}</p>
+        <div id="talk" hidden>
+          <ol id="messages"></ol>
+          <div class="row">
+            <button type="button" data-do="take">{{office.take}}</button>
+            <button type="button" data-do="back">{{office.back}}</button>
+          </div>
+          <form id="reply" class="row"><input name="text" placeholder="{{office.reply}}" aria-label="{{office.reply}}" autocomplete="off" required /><button class="main">{{office.send}}</button></form>
+        </div>
+      </section>
+      <section class="orders">
+        <h2>{{office.order}}</h2>
+        <p class="soft">{{office.orderText}}</p>
+        <button type="button" data-do="whatsapp">{{office.whatsapp}}</button>
+        <button type="button" data-do="slack">{{office.slack}}</button>
+        <button type="button" data-do="ticket">{{office.ticket}}</button>
+        <form id="ask" class="stack"><textarea name="question" rows="2" aria-label="{{office.ask}}">{{office.askText}}</textarea><button>{{office.ask}}</button><output></output></form>
+      </section>
+      <section class="events">
+        <h2>{{office.events}}</h2>
+        <p class="soft" id="quiet">{{office.eventsNone}}</p>
+        <ol id="events"></ol>
+      </section>
+    </main>
+    <script type="module" src="/office.js"></script>
+  </body>
+</html>

@@ -1,0 +1,48 @@
+# The gallery on GitHub Pages, built again for every change on main. Off until the repository
+# variable GALLERY is "true" and Settings → Pages takes its source from GitHub Actions.
+name: gallery
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gallery
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    if: vars.GALLERY == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - run: npm run site
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist-site
+
+      - id: deploy
+        uses: actions/deploy-pages@v5

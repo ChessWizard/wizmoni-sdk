@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260">
+  <defs>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ffd193" stop-opacity=".95"/><stop offset="1" stop-color="#ffd193" stop-opacity="0"/></radialGradient>
+    <radialGradient id="stone" cx=".42" cy=".34" r=".75"><stop offset="0" stop-color="#fff7e6"/><stop offset=".55" stop-color="#ffdca6"/><stop offset="1" stop-color="#e39a4d"/></radialGradient>
+    <linearGradient id="foot"><stop offset="0" stop-color="#8a6240"/><stop offset=".5" stop-color="#c79a6b"/><stop offset="1" stop-color="#6d4a2e"/></linearGradient>
+  </defs>
+  <ellipse cx="160" cy="148" rx="150" ry="108" fill="url(#glow)"/>
+  <ellipse cx="160" cy="236" rx="82" ry="8" fill="#4a3524" opacity=".18"/>
+  <path d="M112 214h96l-8 18q-2 4-7 4h-66q-5 0-7-4z" fill="url(#foot)"/>
+  <path d="M78 164c-2-44 32-76 82-76 54 0 86 30 83 76-2 34-34 54-83 54-50 0-80-20-82-54z" fill="url(#stone)"/>
+</svg>

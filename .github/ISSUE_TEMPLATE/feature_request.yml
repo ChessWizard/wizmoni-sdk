@@ -1,0 +1,35 @@
+name: Feature request
+description: Suggest something the SDK should do.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would like
+      description: The change you have in mind. The code you would like to write says it best.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - A new section, for something wizmoni can do and the SDK cannot yet
+        - The client for a server
+        - Bots, the look of the chat
+        - Bots, what people can do in the chat
+        - Bots, React and other frameworks
+        - Bots, WhatsApp, Slack or Google Meet
+        - Other
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: How you handle it today, or other tools that do it well.

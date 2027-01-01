@@ -1,0 +1,107 @@
+# Publishes a version when a v<version> tag that matches package.json is pushed: every check, then
+# npm, then the GitHub release with the script file and its hash. npm knows this file as a trusted
+# publisher of the package, so no token is kept here; see docs/en/04-development.md.
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  version:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: The tag, package.json and both changelogs agree
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          expected="$(node -p "require('./package.json').version")"
+          test "$version" = "$expected" || { echo "::error::tag v$version does not match package.json ($expected)"; exit 1; }
+          node scripts/release-notes.mjs "$version" > /dev/null
+
+  check:
+    needs: version
+    uses: ./.github/workflows/ci.yml
+
+  npm:
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      - run: npm ci --no-audit --no-fund
+
+      - run: npm run build
+
+      - name: Publish, unless this version is on npm already
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          mkdir published
+          if [ "$(npm view "@wizmoni/sdk@$version" version 2> /dev/null)" = "$version" ]; then
+            echo "$version is on npm already."
+            npm pack "@wizmoni/sdk@$version" --pack-destination published
+            tar -xzf published/*.tgz -C published --strip-components=3 package/dist/cdn/chat.js
+          else
+            tag="$(node scripts/release-tag.mjs "$version" "$(npm view @wizmoni/sdk versions --json)")"
+            npm publish --ignore-scripts --tag "$tag"
+            cp dist/cdn/chat.js published/
+          fi
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: script
+          path: published/chat.js
+          if-no-files-found: error
+          retention-days: 1
+
+  github:
+    needs: npm
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: script
+          path: published
+
+      - name: Write the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          node scripts/release-notes.mjs "$version" published/chat.js > notes.md
+          case "$version" in *-*) pre="--prerelease" ;; *) pre="" ;; esac
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release edit "$GITHUB_REF_NAME" --title "wizmoni SDK $version" --notes-file notes.md $pre
+            gh release upload "$GITHUB_REF_NAME" published/chat.js --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" published/chat.js --verify-tag --title "wizmoni SDK $version" --notes-file notes.md $pre
+          fi

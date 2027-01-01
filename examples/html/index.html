@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Acme lamps</title>
+    <style>
+      :root {
+        --brand: #0f766e;
+        color-scheme: light dark;
+        font: 17px/1.6 ui-sans-serif, system-ui, sans-serif;
+      }
+
+      main {
+        max-width: 34rem;
+        margin: 15vh auto;
+        padding: 0 1.5rem;
+      }
+
+      button {
+        padding: 0.6rem 1.1rem;
+        border: 1px solid var(--brand);
+        border-radius: 8px;
+        background: var(--brand);
+        color: #fff;
+        font: inherit;
+        cursor: pointer;
+      }
+
+      button + button {
+        background: none;
+        color: inherit;
+      }
+
+      wizmoni-chat {
+        --wz-accent: var(--brand);
+        --wz-font: inherit;
+        --wz-radius: 12px;
+      }
+
+      wizmoni-chat::part(title) {
+        letter-spacing: 0.02em;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Light for long evenings</h1>
+      <p>Lamps made by hand in small numbers, sent to your door within two days.</p>
+      <button type="button" data-wizmoni-open>Write to us</button>
+      <button type="button" data-wizmoni-ask="Which lamp fits a small desk?">Which one fits my desk?</button>
+    </main>
+
+    <script
+      async
+      src="https://cdn.jsdelivr.net/npm/@wizmoni/sdk@latest/dist/cdn/chat.js"
+      data-api-url="https://wizmoni.example.com"
+      data-bot="YOUR_BOT_ID"
+      data-publishable-key="wzpk_YOUR_KEY"
+      data-preset="minimal"
+      data-draggable
+    ></script>
+
+    <script>
+      document.addEventListener('wizmoni:message', ({ detail }) => console.log(`${detail.author}: ${detail.text}`));
+    </script>
+  </body>
+</html>
