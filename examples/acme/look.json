@@ -1,0 +1,11 @@
+{
+  "preset": "paper",
+  "accent": "#b45309",
+  "avatarShape": "circle",
+  "launcher": "avatar",
+  "launcherMotion": "float",
+  "position": "100% 60%",
+  "draggable": true,
+  "snap": "side",
+  "resizable": true
+}

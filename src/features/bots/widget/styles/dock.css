@@ -1,0 +1,497 @@
+.dock {
+  position: fixed;
+  z-index: var(--layer);
+  transition: opacity var(--quick);
+}
+
+.root[data-corner$='right'] .dock {
+  right: calc(var(--offset) + env(safe-area-inset-right, 0px));
+}
+
+.root[data-corner$='left'] .dock {
+  left: calc(var(--offset) + env(safe-area-inset-left, 0px));
+}
+
+.root[data-corner^='bottom'] .dock {
+  bottom: calc(var(--offset) + env(safe-area-inset-bottom, 0px));
+}
+
+.root[data-corner^='top'] .dock {
+  top: calc(var(--offset) + env(safe-area-inset-top, 0px));
+}
+
+.root .dock[data-placed] {
+  inset: 0 auto auto 0;
+  translate: var(--dock-x) var(--dock-y);
+  transition:
+    translate var(--slow) var(--spring),
+    opacity var(--quick);
+}
+
+.root[data-dragging] .dock {
+  transition: none;
+}
+
+.opener {
+  display: flex;
+}
+
+.root[data-draggable]:not([data-draggable='window']) .opener {
+  touch-action: none;
+}
+
+.root[data-launcher='none'] .opener {
+  display: none;
+}
+
+.launcher {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--launcher-size);
+  height: var(--launcher-size);
+  border-radius: var(--radius-launcher);
+  background: var(--launcher);
+  color: var(--launcher-text);
+  box-shadow: var(--launcher-shadow);
+  user-select: none;
+  transition:
+    transform var(--slow) var(--spring),
+    box-shadow var(--slow);
+  animation: arrive calc(var(--slow) * 1.5) var(--spring) backwards;
+}
+
+.launcher:hover {
+  transform: translateY(-2px) scale(1.05);
+}
+
+.launcher:active {
+  transform: scale(0.94);
+}
+
+.root[data-dragging='dock'] .launcher {
+  transform: scale(1.1);
+  cursor: grabbing;
+}
+
+.launcher[data-free] {
+  background: none;
+  box-shadow: none;
+}
+
+.launcher[data-free] .face :is(img, video, canvas) {
+  filter: drop-shadow(0 7px 14px rgb(0 0 0 / 0.26));
+}
+
+.launcher::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.root:not([data-open], [data-dragging])[data-motion='pulse'] .launcher::before {
+  animation: ring 2.4s ease-out infinite;
+}
+
+.root:not([data-open], [data-dragging])[data-motion='float'] .launcher {
+  animation:
+    arrive calc(var(--slow) * 1.5) var(--spring) backwards,
+    float 3.4s ease-in-out infinite;
+}
+
+.root:not([data-open], [data-dragging])[data-motion='bounce'] .launcher {
+  animation:
+    arrive calc(var(--slow) * 1.5) var(--spring) backwards,
+    hop 4.2s ease-in-out infinite;
+}
+
+.root:not([data-open], [data-dragging])[data-motion='wiggle'] .launcher {
+  animation:
+    arrive calc(var(--slow) * 1.5) var(--spring) backwards,
+    wiggle 4.6s ease-in-out infinite;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: var(--launcher-size);
+  height: var(--launcher-size);
+  font-size: var(--launcher-size);
+}
+
+.mark > * {
+  grid-area: 1 / 1;
+  transition:
+    opacity var(--quick),
+    transform var(--slow) var(--spring),
+    scale var(--slow) var(--spring);
+}
+
+.mark .icon {
+  width: 0.46em;
+  height: 0.46em;
+}
+
+.mark .face {
+  --face: none;
+  --halo: currentColor;
+}
+
+.mark .face::before {
+  inset: 0.06em;
+}
+
+.root:not([data-launcher='icon']) .mark .icon:nth-of-type(1),
+.root:not([data-open]) .mark .icon:nth-of-type(2),
+.root[data-launcher='icon'] .mark .face {
+  opacity: 0;
+  scale: 0.4;
+}
+
+.root[data-launcher='icon'][data-open] .mark .icon:nth-of-type(1) {
+  opacity: 0;
+  transform: rotate(70deg);
+}
+
+.root:not([data-open]) .mark .icon:nth-of-type(2) {
+  transform: rotate(-70deg);
+}
+
+.root[data-open]:not([data-launcher='icon']) .mark .face:not([data-picture]) + .icon + .icon {
+  opacity: 0;
+}
+
+.root[data-open] .mark .face[data-picture] {
+  opacity: 0;
+  scale: 0.6;
+}
+
+.root[data-open] .mark .face .eyes {
+  gap: 0;
+  height: 0;
+  transform: none;
+}
+
+.root[data-open] .mark .face i {
+  width: 0.075em;
+  height: 0.38em;
+  border: 0;
+  border-radius: 99px;
+  background: currentColor;
+  rotate: 45deg;
+  translate: 50% 0;
+  animation: none;
+}
+
+.root[data-open] .mark .face i + i {
+  rotate: -45deg;
+  translate: -50% 0;
+}
+
+.root[data-open] .mark .face::before,
+.root[data-open] .mark .face::after {
+  display: none;
+}
+
+.root:not([data-open]) .launcher .face[data-mood='asleep']::after {
+  content: 'z';
+  position: absolute;
+  top: 0.5em;
+  right: 0.9em;
+  font-size: 0.2em;
+  font-weight: 700;
+  animation: doze 3.4s ease-out infinite;
+}
+
+.label {
+  max-width: 0;
+  overflow: hidden;
+  font-weight: 650;
+  white-space: nowrap;
+  opacity: 0;
+  transition:
+    max-width var(--slow) var(--ease),
+    margin var(--slow) var(--ease),
+    opacity var(--quick);
+}
+
+kbd {
+  display: none;
+  font: inherit;
+}
+
+.root[data-launcher='pill']:not([data-layout='bar']) .launcher {
+  height: calc(var(--launcher-size) * 0.87);
+  min-width: 0;
+}
+
+.root[data-launcher='pill']:not([data-layout='bar']) .mark {
+  width: calc(var(--launcher-size) * 0.87);
+  height: 100%;
+  font-size: calc(var(--launcher-size) * 0.87);
+}
+
+.root[data-launcher='pill']:not([data-open], [data-layout='bar']) .label {
+  max-width: 15em;
+  margin-inline: calc(var(--launcher-size) * -0.1) calc(var(--launcher-size) * 0.36);
+  opacity: 1;
+}
+
+.badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 6px;
+  border: 2px solid var(--background);
+  border-radius: 99px;
+  background: var(--danger);
+  color: var(--background);
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 17px;
+  text-align: center;
+  scale: 0;
+  transition: scale var(--slow) var(--spring);
+}
+
+.badge[data-shown] {
+  scale: 1;
+}
+
+.teaser {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  right: 0;
+  display: flex;
+  width: max-content;
+  max-width: min(290px, 100vw - 2 * var(--offset));
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-bubble);
+  background: var(--background);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  transform-origin: 90% 130%;
+  animation: greet calc(var(--slow) * 1.3) var(--spring);
+}
+
+.dock[data-side='left'] .teaser {
+  right: auto;
+  left: 0;
+  transform-origin: 10% 130%;
+}
+
+.dock:not([data-low]) .teaser {
+  top: calc(100% + 14px);
+  bottom: auto;
+  transform-origin: 90% -30%;
+}
+
+.teaser > button:first-child {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 6px 12px 16px;
+  border-radius: inherit;
+  text-align: start;
+}
+
+.teaser b {
+  display: block;
+  font-size: 0.86em;
+  font-weight: 700;
+}
+
+.teaser span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.teaser .icon-button {
+  width: 30px;
+  height: 30px;
+  margin: 6px;
+  color: var(--muted);
+}
+
+.teaser .icon-button .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.root[data-layout='bar'] .dock:not([data-placed]) {
+  right: auto;
+  left: 50%;
+  translate: -50% 0;
+}
+
+.root[data-layout='bar'] .launcher {
+  width: min(460px, 100vw - 2 * var(--offset));
+  height: 58px;
+  padding-inline: 10px 14px;
+  border: var(--border-width) solid var(--border);
+  border-radius: min(var(--radius) * 1.4, 29px);
+  background: var(--background);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.root[data-layout='bar'] .launcher:hover {
+  transform: translateY(-2px);
+}
+
+.root[data-layout='bar'] .mark {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-launcher);
+  background: var(--launcher);
+  color: var(--launcher-text);
+  font-size: 38px;
+}
+
+.root[data-layout='bar'] .label {
+  flex: 1;
+  max-width: none;
+  margin-inline: 12px;
+  color: var(--muted);
+  font-weight: 400;
+  text-align: start;
+  opacity: 1;
+}
+
+.root[data-layout='bar'] kbd {
+  display: block;
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.root[data-open]:not([data-layout='bubble']) .dock {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.root[data-embedded] .dock,
+.root[data-embedded] .backdrop {
+  display: none;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.5);
+  }
+}
+
+@keyframes ring {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 62%, transparent);
+  }
+
+  70%,
+  to {
+    box-shadow: 0 0 0 20px transparent;
+  }
+}
+
+@keyframes float {
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+@keyframes hop {
+  0%,
+  74%,
+  86%,
+  95%,
+  to {
+    translate: 0 0;
+  }
+
+  80% {
+    translate: 0 -15px;
+  }
+
+  91% {
+    translate: 0 -5px;
+  }
+}
+
+@keyframes wiggle {
+  0%,
+  78%,
+  to {
+    rotate: 0deg;
+  }
+
+  81%,
+  89% {
+    rotate: -13deg;
+  }
+
+  85%,
+  93% {
+    rotate: 11deg;
+  }
+}
+
+@keyframes greet {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.6);
+  }
+}
+
+@keyframes doze {
+  0% {
+    opacity: 0;
+    transform: translate(-0.4em, 0.6em) scale(0.6);
+  }
+
+  30% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(0.7em, -1.1em) scale(1.2);
+  }
+}
+
+@media (max-width: 480px) {
+  .root[data-open] .dock {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .root[data-layout='bar'] kbd {
+    display: none;
+  }
+}
+
+@media print {
+  .dock {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .launcher,
+  .teaser {
+    border: 2px solid ButtonText;
+  }
+
+  .eyes i {
+    background: ButtonText;
+  }
+}

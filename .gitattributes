@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png binary
+*.gif binary
+*.webp binary
+*.ico binary
+src/core/api/types.ts linguist-generated=true
+src/core/api/routes.ts linguist-generated=true
+api/openapi.json linguist-generated=true
+package-lock.json linguist-generated=true

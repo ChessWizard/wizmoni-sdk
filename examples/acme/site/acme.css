@@ -1,0 +1,417 @@
+:root {
+  --page: #faf7f2;
+  --card: #fff;
+  --ink: #26211c;
+  --soft: #6d6357;
+  --line: #e9e1d5;
+  --brand: #b45309;
+  --lit: #fdf0dd;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #16130f;
+    --card: #211c17;
+    --ink: #f5ede1;
+    --soft: #b4a797;
+    --line: #372f27;
+    --brand: #d9771f;
+    --lit: #2c231a;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden],
+body[data-user=''] .when-in,
+body:not([data-user='']) .when-out {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 16px/1.55 system-ui, sans-serif;
+}
+
+header,
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 4vw, 40px);
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 30px;
+  padding-block: 22px;
+}
+
+header form {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto;
+}
+
+nav {
+  display: flex;
+  gap: 24px;
+}
+
+nav a {
+  color: var(--soft);
+  text-decoration: none;
+}
+
+nav a:is(:hover, [aria-current]) {
+  color: var(--ink);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+button {
+  padding: 10px 18px;
+  border: 1.5px solid var(--line);
+  border-radius: 99px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--brand);
+}
+
+button.main {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: #fff;
+}
+
+h1 {
+  margin: 0;
+  font: 600 clamp(34px, 5vw, 56px) / 1.05 ui-serif, Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.soft,
+.lead {
+  color: var(--soft);
+}
+
+.lead {
+  max-width: 34em;
+  font-size: 18px;
+}
+
+.order {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 20px 12px 12px;
+  border-radius: 18px;
+  margin-bottom: 22px;
+  background: var(--lit);
+}
+
+.order p {
+  flex: 1;
+  margin: 0;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 30px;
+  min-height: 390px;
+}
+
+.hero p {
+  max-width: 27em;
+  margin: 18px 0 26px;
+  color: var(--soft);
+  font-size: 18px;
+}
+
+.hero button {
+  margin: 0 8px 8px 0;
+}
+
+.hero img,
+.lamps img {
+  display: block;
+  width: 100%;
+  border-radius: 20px;
+  background: var(--lit);
+}
+
+.lamps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 30px 0 60px;
+}
+
+.lamps article {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 12px 12px 18px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: var(--card);
+}
+
+.lamps h2 {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 6px 8px 0;
+}
+
+.lamps h2 span,
+.lamps p {
+  color: var(--soft);
+  font-weight: 400;
+}
+
+.lamps p {
+  margin: 0;
+  padding: 0 8px;
+}
+
+.lamps button {
+  margin: 6px 8px 0;
+}
+
+.help {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 460px);
+  gap: 50px;
+  padding-block: 26px 50px;
+}
+
+.help h2 {
+  margin-top: 30px;
+}
+
+.help p {
+  margin: 6px 0 14px;
+}
+
+.help wizmoni-chat {
+  height: min(640px, 78vh);
+}
+
+.office {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1.15fr;
+  gap: 0 20px;
+  padding-block: 10px 50px;
+}
+
+.office > :is(h1, .lead, .problem) {
+  grid-column: 1 / -1;
+}
+
+.office h1 {
+  font-size: 36px;
+}
+
+.office .lead {
+  margin: 8px 0 22px;
+}
+
+.problem {
+  margin: 0 0 18px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: color-mix(in srgb, #dc2626 14%, var(--card));
+}
+
+.office section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+}
+
+.office p {
+  margin: 0;
+}
+
+.office :is(ul, ol) {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.talk {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  width: 100%;
+  border-radius: 14px;
+  text-align: left;
+}
+
+.talk span {
+  overflow: hidden;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.talk i {
+  color: var(--soft);
+  font-size: 13px;
+  font-style: normal;
+}
+
+.talk .handoff {
+  color: var(--brand);
+  font-weight: 650;
+}
+
+.talk[aria-pressed='true'] {
+  border-color: var(--brand);
+  background: var(--lit);
+}
+
+.talks:has(#talk:not([hidden])) #talks {
+  overflow: auto;
+  flex-shrink: 0;
+  max-height: 151px;
+}
+
+#messages {
+  overflow: auto;
+  max-height: 230px;
+  padding: 4px 2px;
+}
+
+#messages li {
+  max-width: 90%;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: var(--page);
+  font-size: 14px;
+}
+
+#messages .user {
+  align-self: end;
+  background: var(--lit);
+}
+
+#messages .agent {
+  border-left: 3px solid var(--brand);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.stack {
+  display: grid;
+  gap: 10px;
+}
+
+:is(input, textarea) {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--page);
+  color: inherit;
+  font: inherit;
+}
+
+:is(#messages, output) :is(ul, ol) {
+  display: block;
+  padding-left: 20px;
+  list-style: revert;
+}
+
+:is(#messages, output) table {
+  margin: 8px 0;
+  border-collapse: collapse;
+}
+
+:is(#messages, output) :is(th, td) {
+  padding: 4px 12px 4px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+#events li {
+  display: grid;
+  gap: 2px;
+  padding-left: 12px;
+  border-left: 3px solid var(--line);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+#events .ticket {
+  border-color: #7c3aed;
+}
+
+#events .message {
+  border-color: var(--brand);
+}
+
+#events code {
+  color: var(--soft);
+  font-size: 12px;
+}
+
+@media (max-width: 860px) {
+  .hero,
+  .lamps,
+  .help,
+  .office {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .office {
+    row-gap: 18px;
+  }
+
+  .order {
+    flex-wrap: wrap;
+  }
+}

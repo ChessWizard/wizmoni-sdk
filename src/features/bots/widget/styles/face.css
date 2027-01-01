@@ -1,0 +1,199 @@
+.face {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 1em;
+  height: 1em;
+  flex: none;
+  border-radius: var(--radius-launcher);
+  background: var(--face, var(--launcher));
+  color: var(--face-eye, var(--eye));
+  line-height: 1;
+}
+
+.face :is(img, video, canvas) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+.root[data-fit='contain'] .face :is(img, video, canvas) {
+  padding: 0.15em;
+  border-radius: 0;
+  object-fit: contain;
+}
+
+.root[data-shape='free'] .face:is([data-picture], [data-busy]) {
+  border-radius: 0;
+  background: none;
+}
+
+.root[data-shape='free'] .face :is(img, video, canvas) {
+  padding: 0;
+  object-fit: contain;
+}
+
+.face[data-picture] .eyes,
+.face[data-busy]:is([data-mood='thinking'], [data-mood='reading'], [data-mood='talking']) .eyes {
+  visibility: hidden;
+}
+
+.face .busy,
+.face[data-busy]:is([data-mood='thinking'], [data-mood='reading'], [data-mood='talking']) .still {
+  opacity: 0;
+}
+
+.face[data-busy]:is([data-mood='thinking'], [data-mood='reading'], [data-mood='talking']) .busy {
+  opacity: 1;
+}
+
+.eyes {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.16em;
+  height: 0.34em;
+  transform: translate(calc(var(--look-x, 0) * 0.11em), calc(var(--look-y, 0) * 0.09em));
+  transition: transform 0.16s ease-out;
+}
+
+.eyes i {
+  width: 0.125em;
+  height: 0.28em;
+  border: 0 solid currentColor;
+  border-radius: var(--radius-eye);
+  background: currentColor;
+  transition:
+    width var(--quick),
+    height var(--quick),
+    rotate var(--slow) var(--spring),
+    translate var(--slow) var(--spring);
+  animation: blink 5.6s infinite;
+}
+
+.face::before {
+  content: '';
+  position: absolute;
+  inset: -0.07em;
+  border-radius: inherit;
+  padding: 0.045em;
+  background: conic-gradient(from 0deg, transparent 20%, var(--halo, var(--accent)));
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity var(--slow);
+}
+
+.face[data-mood='thinking']::before,
+.face[data-mood='reading']::before {
+  opacity: 1;
+  animation: spin 1s linear infinite;
+}
+
+.face[data-mood='listening'] i {
+  height: 0.32em;
+}
+
+.face[data-mood='thinking'] .eyes {
+  transform: translate(0.07em, -0.08em);
+}
+
+.face[data-mood='reading'] .eyes {
+  animation: scan 1.5s ease-in-out infinite alternate;
+}
+
+.face[data-mood='talking'] i {
+  animation: talk 0.34s ease-in-out infinite alternate;
+}
+
+.face[data-mood='talking'] i + i {
+  animation-delay: -0.17s;
+}
+
+.face[data-mood='happy'] i {
+  width: 0.23em;
+  height: 0.14em;
+  border-width: 0.07em 0.07em 0;
+  border-radius: 0.14em 0.14em 0 0;
+  background: none;
+  animation: none;
+}
+
+.face[data-mood='waiting'] i {
+  width: 0.16em;
+  height: 0.08em;
+  animation: dim 1.1s ease-in-out infinite alternate;
+}
+
+.face[data-mood='sorry'] i {
+  height: 0.17em;
+  rotate: 24deg;
+}
+
+.face[data-mood='sorry'] i + i {
+  rotate: -24deg;
+}
+
+.face[data-mood='asleep'] .eyes {
+  transform: translateY(0.05em);
+}
+
+.face[data-mood='asleep'] i {
+  width: 0.2em;
+  height: 0.05em;
+  animation: none;
+}
+
+@keyframes blink {
+  0%,
+  44%,
+  48%,
+  92%,
+  96%,
+  100% {
+    scale: 1;
+  }
+
+  46%,
+  94%,
+  98% {
+    scale: 1 0.08;
+  }
+}
+
+@keyframes talk {
+  from {
+    scale: 1 0.55;
+  }
+
+  to {
+    scale: 1 1.12;
+  }
+}
+
+@keyframes dim {
+  to {
+    opacity: 0.35;
+  }
+}
+
+@keyframes scan {
+  from {
+    transform: translate(-0.11em, 0.05em);
+  }
+
+  to {
+    transform: translate(0.11em, 0.05em);
+  }
+}
+
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}

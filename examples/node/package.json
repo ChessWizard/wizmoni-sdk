@@ -1,0 +1,16 @@
+{
+  "name": "wizmoni-example-node",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "server": "node --env-file=.env server.ts",
+    "events": "node --env-file=.env events.ts",
+    "send": "node --env-file=.env send.ts"
+  },
+  "dependencies": {
+    "@wizmoni/sdk": "latest"
+  }
+}

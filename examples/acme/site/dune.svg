@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260">
+  <defs>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ffd193" stop-opacity=".95"/><stop offset="1" stop-color="#ffd193" stop-opacity="0"/></radialGradient>
+    <linearGradient id="shade" x2="0" y2="1"><stop offset="0" stop-color="#f6d6ad"/><stop offset="1" stop-color="#d9873c"/></linearGradient>
+    <linearGradient id="stem"><stop offset="0" stop-color="#8a6240"/><stop offset=".5" stop-color="#c79a6b"/><stop offset="1" stop-color="#6d4a2e"/></linearGradient>
+  </defs>
+  <ellipse cx="160" cy="122" rx="156" ry="118" fill="url(#glow)"/>
+  <ellipse cx="160" cy="236" rx="84" ry="8" fill="#4a3524" opacity=".18"/>
+  <rect x="155.500" y="116" width="9" height="112" rx="4.500" fill="url(#stem)"/>
+  <rect x="116" y="222" width="88" height="13" rx="6.500" fill="url(#stem)"/>
+  <ellipse cx="160" cy="127" rx="66" ry="8" fill="#fff4de"/>
+  <path d="M82 118a78 78 0 0 1 156 0q0 10-11 10H93q-11 0-11-10z" fill="url(#shade)"/>
+  <path d="M103 106a59 59 0 0 1 35-44" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="7" stroke-linecap="round"/>
+</svg>
